@@ -39,6 +39,8 @@ use App\Http\Controllers\Staff\Staff_CircleAnnouncementController;
 use App\Http\Controllers\Staff\Staff_CircleProjectController;
 use App\Http\Controllers\Staff\Staff_ProjectCheckListController;
 
+use App\Http\Controllers\Staff\Staff_ProjectUpdateController;
+
 
 use App\Http\Controllers\Staff\Staff_CategoryController;
 
@@ -174,7 +176,10 @@ Route::prefix('staff')->middleware(['auth', 'staff'])->group(function(){
 
 
     // Circle Projects Updates
-    Route::get('circles/{circle}/projects/{project}/updates', [Staff_CircleProjectController::class, 'updates'])->name('staff.circles.projects.updates');
+    Route::get('circles/{circle}/projects/{project}/project_updates', [Staff_ProjectUpdateController::class, 'index'])->name('staff.circles.projects.project_updates');
+    Route::post('circles/{circle}/projects/{project}/project_updates/store', [Staff_ProjectUpdateController::class, 'store'])->name('staff.circles.projects.project_updates.store');
+    Route::delete('circles/projects/project_updates/{project_update}/delete', [Staff_ProjectUpdateController::class, 'delete'])->name('staff.circles.projects.project_updates.delete');
+
 
     // CheckLists
     Route::get('circles/{circle}/projects/{project}/checklists', [Staff_ProjectCheckListController::class, 'checklists'])->name('staff.circles.projects.checklists');

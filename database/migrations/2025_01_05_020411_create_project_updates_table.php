@@ -20,7 +20,9 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->string('message');
-            $table->string('file');
+            $table->string('file')->nullable();
+            $table->string('filesize')->nullable();
+            $table->string('filetype')->nullable();
             $table->timestamps();
         });
     }
