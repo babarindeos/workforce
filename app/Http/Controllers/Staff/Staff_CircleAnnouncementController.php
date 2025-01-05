@@ -10,13 +10,24 @@ use Carbon\Carbon;
 use App\Http\Classes\Document;
 use Illuminate\Support\Facades\Auth;
 use App\Models\AnnouncementComment;
+use App\Http\Classes\CircleClass;
 
 class Staff_CircleAnnouncementController extends Controller
 {
     //
     public function announcements(CellUser $circle)
     {
-        
+        //----- Eligibility Check
+        if ($circle == null)
+        {
+            return redirect()->route('staff.circles.index');
+        }
+
+        if ($circle->user_id != Auth::id())
+        {
+            return redirect()->back();
+        }
+        //------- End of Eligibility check 
 
         $announcements = Announcement::where('cell_id', $circle->cell_id)
                                       ->orderBy('id', 'desc')
@@ -29,6 +40,18 @@ class Staff_CircleAnnouncementController extends Controller
 
     public function create_announcement(CellUser $circle)
     {
+        //----- Eligibility Check
+        if ($circle == null)
+        {
+            return redirect()->route('staff.circles.index');
+        }
+
+        if ($circle->user_id != Auth::id())
+        {
+            return redirect()->back();
+        }
+        //------- End of Eligibility check 
+
         return view('staff.circles.create_announcement', compact('circle'));
     }
 
@@ -108,9 +131,23 @@ class Staff_CircleAnnouncementController extends Controller
 
     public function show_announcement(CellUser $circle, Announcement $announcement)
     {
-        $messages = AnnouncementComment::where('cell_id', $circle->cell_id)->orderBy('id', 'desc')->get();
+        //----- Eligibility Check
+        if ($circle == null)
+        {
+            return redirect()->route('staff.circles.index');
+        }
 
-        return view('staff.circles.show_announcement', compact('circle', 'announcement', 'messages'));
+        if ($circle->user_id != Auth::id())
+        {
+            return redirect()->back();
+        }
+        //------- End of Eligibility check 
+
+        $comments = AnnouncementComment::where('cell_id', $circle->cell_id)->orderBy('id', 'desc')->get();
+
+        $msg_body = $announcement->message;
+
+        return view('staff.circles.show_announcement', compact('circle', 'announcement', 'comments', 'msg_body'));
     }
 
 

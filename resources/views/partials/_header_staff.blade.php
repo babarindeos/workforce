@@ -46,7 +46,7 @@
                                         
                                     </div>
                             </div>                            
-                            <a  href='{{ route('staff.document.index') }}' class="flex font-semibold items-center text-white hover:border-b-yellow-100 hover:border-b-4 mx-3 ">Documents</a>
+                            <a  href="{{ route('staff.document.index') }}" class="flex font-semibold items-center text-white hover:border-b-yellow-100 hover:border-b-4 mx-3 ">Documents</a>
                             
                             
                             <div class="relative group flex">
@@ -90,8 +90,8 @@
                         <a href="{{ route('staff.circles.index')}}" class="block px-4 py-2 hover:bg-gray-200">Circles</a>                        
                     </div>
                 </div>                
-                <a href="#" class="block text-white px-4 py-2 hover:bg-gray-700 rounded-md">Documents</a>
-                <a href="#" class="block text-white px-4 py-2 hover:bg-gray-700 rounded-md">Profile</a>
+                <a href="{{ route('staff.document.index') }}" class="block text-white px-4 py-2 hover:bg-gray-700 rounded-md">Documents</a>
+                <a href="{{ route('staff.profile.myprofile') }}" class="block text-white px-4 py-2 hover:bg-gray-700 rounded-md">Profile</a>
                 
                 <form action="{{ route('admin.auth.logout') }}" method="POST" class="block w-full">
                     @csrf
