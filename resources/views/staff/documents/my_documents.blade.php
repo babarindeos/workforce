@@ -36,7 +36,7 @@
                                 >
                         <thead>
                             <tr class="bg-gray-200">
-                                <th class="text-center font-semibold py-2 w-16">SN</th>
+                                <th class="text-center font-semibold py-4 w-16">SN</th>
                                 <th class="font-semibold py-2 text-left">Documents</th>
                                 <th class="font-semibold py-2 text-left">Date Created</th>
                                 
@@ -49,7 +49,7 @@
                             @foreach($documents as $document)
                                 <tr class="border border-b border-gray-200 ">
                                     <td class='text-center py-4'>{{ ++$counter }}.</td>
-                                    <td class="py-2 pr-4">
+                                    <td class="py-8 pr-4">
                                         
                                         <div>
                                             <a href="{{ route('staff.documents.show', ['document'=>$document->id]) }}" class='text-blue-500 underline font-semibold' href=''>
@@ -58,9 +58,12 @@
                                         </div>
                                         <div class='flex flex-col space-y-1 md:flex-row justify-between text-xs'>
                                             <div>
-                                                    <div>{{ $document->filetype }} ({{ $document->filesize }})</div>
+                                                    <div class='flex gap-4 flex-wrap'>
+                                                        <div><span class='font-semibold'>File: </span> {{ $document->filetype }} ({{ $document->filesize }})</div>
+                                                        <div><span class='font-semibold'>Cabinet: </span><a class='hover:underline' href="#">{{ $document->category->name }}</a></div>
+                                                    </div>
 
-                                                    <div class="flex flex-col md:flex-row space-y-1 py-1 md:space-x-8 md:space-y-0">
+                                                    <div class="flex flex-col md:flex-row space-y-1 py-1 md:space-x-8 md:space-y-1">
                                                         @if ($document->workflows->count())
                                                             <a class="hover:underline cursor-pointer" href="{{ route('staff.workflows.flow', ['document'=>$document->id]) }}" > 
                                                                 Workflow ({{ $document->workflows->count() }})

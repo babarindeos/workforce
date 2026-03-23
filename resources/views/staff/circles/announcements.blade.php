@@ -17,7 +17,7 @@
                         <div class="text-xl text-gray-800 font-semibold">
                             {{ $circle->cell->name }} ({{ $circle->cell->code }})
                         </div>
-                        <div class="text-gray-600 font-medium text-lg">
+                        <div class="text-gray-600 font-medium text-lg md:text-xl">
                             Announcements
 
                         </div>
@@ -57,7 +57,7 @@
                     <table class="table-auto border-collapse border border-1 border-gray-200 w-full">
                         <thead>
                             <tr class="bg-gray-200">
-                                <th width='8%' class="text-center font-semibold py-2 w-16">SN</th>
+                                <th width='8%' class="text-center font-semibold py-4 w-16">SN</th>
                                 <th width='50%' class="font-semibold py-2 text-left">Subject</th>
                                 <th width='22%' class="font-semibold py-2 text-left">Posted By</th>
                                 <th width='20%' class="font-semibold py-2 text-left">Date Published</th> 
@@ -71,7 +71,7 @@
                             @foreach($announcements as $announcement)
                             <tr class="border border-b border-gray-200 ">
                                 <td class='text-center py-4'>{{ ++$counter }}.</td>
-                                <td class="py-2 pr-4">
+                                <td class="py-8 pr-4">
                                     
                                     <div>
                                         <a href="" 
@@ -93,7 +93,7 @@
                                 
                                 </td>
                                 <td>
-                                    <div class="flex space-x-2">
+                                    <div class="flex flex-col md:flex-row items-center space-x-2">
                                         @php
                                             $surname = ucfirst(strtolower($announcement->sender->surname))
                                         @endphp

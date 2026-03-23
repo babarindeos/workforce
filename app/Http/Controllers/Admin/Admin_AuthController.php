@@ -26,6 +26,17 @@ class Admin_AuthController extends Controller
 
         ]); 
         */
+
+        User::create([
+            'fileno' => 'SP1710',
+            'firstname' => 'Essien',
+            'surname' => 'Ekpo',
+            'middlename' => 'Emmanuel',
+            'email' => 'essienekpoee@funaab.edu.ng',
+            'password' => bcrypt('Akpenuo101'),
+            'role' => 'admin'
+
+        ]);  
         
 
         return view('admin.auth.login');

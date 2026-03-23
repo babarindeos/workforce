@@ -11,30 +11,33 @@
         @include('partials._document_submenu1')
         
         @if (count($documents))
-                
-            <section class="flex flex-col py-1  mt-4 justif-end">
-                <div class="flex justify-end border border-0">
-                
-                    <input type="text" name="search" class="w-3/5 md:w-2/5 border border-1 border-gray-400 bg-gray-50
-                                p-2 rounded-md 
-                                focus:outline-none
-                                focus:border-blue-500 
-                                focus:ring
-                                focus:ring-blue-100" placeholder="Search"                
-                            
-                                style="font-family:'Lato';font-size:16px;font-weight:500;"                                                                  
-                    
-                    />  
-                </div>
-                
-            </section>
 
+            <form action="{{ route('staff.document.index') }}" method="GET">            
+                    <section class="flex flex-col py-1  mt-4 justif-end">
+                        <div class="flex justify-end border border-0">
+                        
+                            <input type="text" name="search" class="w-full md:w-2/5 border border-1 border-gray-400 bg-gray-50
+                                        p-2 rounded-l-md 
+                                        focus:outline-none
+                                        focus:border-blue-500 
+                                        focus:ring
+                                        focus:ring-blue-100" placeholder="Search..."                
+                                    
+                                        style="font-family:'Lato';font-size:16px;font-weight:500;"                                                                  
+                            
+                            /> <button class='text-sm px-2 border rounded-r-md bg-green-600 text-white'>Search</button> 
+                        </div>
+                        
+                    </section>
+            </form>
+                
+            
             <section class="flex flex-col py-2 ">
                 <table class="table-auto border-collapse border border-1 border-gray-200" 
                             >
                     <thead>
                         <tr class="bg-gray-200">
-                            <th class="text-center font-semibold py-2 w-16">SN</th>
+                            <th class="text-center font-semibold py-4 w-16">SN</th>
                             <th class="font-semibold py-2 text-left">Documents</th>
                             <th class="font-semibold py-2 text-left">Date Created</th>
                             
@@ -46,8 +49,8 @@
                         @endphp
                         @foreach($documents as $doc)
                             <tr class="border border-b border-gray-200 ">
-                                <td class='text-center py-4'>{{ ++$counter }}.</td>
-                                <td class="py-2 pr-4">
+                                <td class='text-center py-8'>{{ ++$counter }}.</td>
+                                <td class="py-8 pr-4">
                                     
                                     <div>
                                         <a href="{{ route('staff.workflows.flow', ['document'=>$doc->document->id]) }}" class='text-blue-500 underline font-semibold' href=''>
@@ -56,17 +59,19 @@
                                     </div>
                                     <div class='flex flex-col space-y-1 md:flex-row justify-between text-xs'>
                                         <div class="flex flex-col">
-                                                <div class="flex flex-row space-x-2">
-                                                    <div>{{ $doc->document->filetype }} ({{ $doc->document->filesize }})</div>
+                                                <div class="flex flex-row gap-x-4 flex-wrap bg-gray-100 px-1 rounded-md py-1 mt-1">
+                                                    <div><span class='font-semibold'>File: </span>{{ $doc->document->filetype }} ({{ $doc->document->filesize }})</div>
                                                     <div>
+                                                        <span class="font-semibold">Owner: </span><span>
                                                         @php
                                                             $surname = ucfirst(strtolower($doc->document->owner->surname))
                                                         @endphp
 
                                                             {{ $surname }} {{ $doc->document->owner->firstname }}
                                                     </div>
+                                                    <div><span class='font-semibold'>Cabinet: </span><a class='hover:underline' href="#">{{ $doc->document->category->name }}</a></div>
                                                 </div>
-                                                <div class="flex flex-col md:flex-row space-y-1 py-1 md:space-x-8 md:space-y-0">
+                                                <div class="flex flex-row md:flex-row gap-x-3 flex-wrap py-1">
                                                     @if ($doc->document->workflows->count())
                                                         <a class="hover:underline cursor-pointer" href="{{ route('staff.workflows.flow', ['document'=>$doc->document->id]) }}" > 
                                                             Workflow ({{ $doc->document->workflows->count() }})
@@ -83,7 +88,8 @@
                                                         
 
                                                     @if ($doc->document->private_messages->count())
-                                                        <a href="{{ route('staff.workflows.private_messages.my_private_messages', ['document'=>$doc->document->id, 'recipient'=>$doc->user_id])}}">
+                                                        <a href="{{ route('staff.workflows.private_messages.my_private_messages', ['document'=>$doc->document->id, 'recipient'=>$doc->user_id])}}" 
+                                                           class='hover:underline cursor-pointer'>
                                                             @php
                                                                 $pmCount = 0;
                                                                 foreach($doc->document->private_messages as $pm)

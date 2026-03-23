@@ -17,7 +17,7 @@
                         <div class="text-xl text-gray-800 font-semibold">
                             {{ $cell->name }} ({{ $cell->code }})
                         </div>
-                        <div class="text-gray-600 font-medium text-lg">
+                        <div class="text-gray-600 font-medium  text-lg md:text-xl">
                             General Room
 
                         </div>
@@ -25,7 +25,7 @@
                         
 
                     </div>
-                    <div class="flex flex-row space-x-4">
+                    <div class="flex flex-row">
                             @include('partials._circle_submenu')
                     </div>
             </div>
@@ -47,7 +47,7 @@
                             @foreach($cell->users as $circle)
                                 <div class="w-full py-1">
                                         <div class="flex flex-row w-full text-sm border-b ">
-                                                <div class="flex flex-col justify-center px-4 py-2 items-center">
+                                                <div class="flex flex-col justify-center px-4 py-4 items-center">
                                                         @if ($circle->user->profile!=null && $circle->user->profile->avatar!='')
                                                             <img class="w-12 h-10 rounded-full" src="{{ asset('storage/'.$circle->user->profile->avatar)}}" />
                                                         @else

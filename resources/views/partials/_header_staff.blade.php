@@ -80,7 +80,7 @@
             
             <!-- Mobile Menu -->
             <div class="lg:hidden hidden" id="mobile-menu">
-                <a href="#" class="block text-white px-4 py-2 hover:bg-gray-700 rounded-md">Dashboard</a>
+                <a href="{{ route('staff.dashboard.index') }}" class="block text-white px-4 py-2 hover:bg-gray-700 rounded-md">Dashboard</a>
                 <div class="relative">
                     <button class="block w-full text-left text-white px-4 py-2 hover:bg-gray-700 rounded-md focus:outline-none" id="services-mobile">
                         Office

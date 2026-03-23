@@ -20,6 +20,71 @@
 
 
     <div class="flex flex-col md:flex-row space-x-4">
+
+         @if (count($recent_documents) > 0 )
+        <div class="flex flex-col md:flex md:w-1/2 border-0 gap-2">
+            <section class="py-8 mt-2">
+                    <div class="text-lg font-semibold text-green-700 border-b border-gray-300 mb-2 ">
+                        Recent Documents 
+                    </div>
+                    <div class=''>
+                        <ul class="list-disc px-0">
+                            @foreach ($recent_documents as $document)
+                                <div class='flex flex-row shadow-md border border-black mb-3'>                                        
+                                        <div class="flex flex-col w-2/3 md:w-3/4 py-3 border-gray-900 border-0 py-5 px-3 flex-1">
+                                            <a title="{{ $document->document->title }}" class="hover:underline" href="{{ route('staff.documents.show', ['document'=>$document->document->id]) }}" >
+                                            
+                                                <div class="font-medium text-gray-700 text-xl">
+                                                    {{$document->document->title}}
+                                                </div>                                                
+                                            </a>
+                                            <div class="flex flex-col md:flex-row gap-1">
+                                                <div class="text-xs">
+                                                        {{ $document->document->owner->surname}} {{ $document->document->owner->firstname}} {{ $document->document->owner->middlename}} @ 
+                                                    
+                                                </div>
+                                                <div class="text-xs">                                            
+                                                    {{ $document->document->created_at->format('l jS F, Y g:i a')}}
+                                                </div>
+                                            </div>
+                                            <div class='text-sm py-3'>
+                                                {{ $document->document->comment }}
+                                            </div>
+                                           
+                                        </div>
+                                        <div class='flex flex-row w-1/3 md:w-1/4 items-center justify-center bg-gray-100'>
+                                            <a href="{{ asset('storage/'.$document->document->document) }}" target="_blank" 
+                                                        class="w-full py-3 text-center border-0 hover:bg-blue-100 
+                                                            rounded-md hover:border-blue-100 justify-center">
+                                                        <div class="flex justify-center">
+                                                                @if ($document->document->filetype == "MS Word")
+                                                                <img src="{{ asset('images/icon_doc_50.jpg') }}"  />
+                                                                @elseif ($document->document->filetype == "PDF")
+                                                                <img src="{{ asset('images/icon_pdf_50.jpg') }}" />
+                                                                @elseif ($document->document->filetype == "Image | jpg")
+                                                                <img src="{{ asset('images/icon_image_50.jpg') }}"/>
+                                                                @endif
+                                                        </div>
+
+                                                        <div class="">
+                                                                {{ $document->document->filetype }}
+                                                        </div>
+                                                        <div class="text-xs">
+                                                                {{ $document->document->filesize }}
+                                                        </div>
+                                                </a>
+
+                                        </div>
+                                </div>
+                            @endforeach
+                        </ul>
+                       
+
+                    </div>
+            </section>
+        </div>
+        @endif
+
         
 
         @if (count($workflow_notifications) > 0 )

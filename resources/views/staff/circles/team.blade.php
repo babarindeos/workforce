@@ -17,7 +17,7 @@
                         <div class="text-xl text-gray-800 font-semibold">
                             {{ $circle->cell->name }} ({{ $circle->cell->code }})
                         </div>
-                        <div class="text-gray-600 font-medium text-lg">
+                        <div class="text-gray-600 font-medium text-lg md:text-xl">
                             Team
                         </div>
 

@@ -17,7 +17,7 @@
 
                     
 
-                    <div class="flex flex-col w-[80%] md:w-[60%] py-2 md:py-4" style="font-family:'Lato'; font-size:18px; font-weight:400;">
+                    <div class="flex flex-col w-[100%] md:w-[60%] py-2 md:py-4" style="font-family:'Lato'; font-size:18px; font-weight:400;">
                         <h2 class="font-semibold text-xl py-1" >Upload Document</h2>
                         Provide document and information about the document...
                     </div>
@@ -28,7 +28,7 @@
                     
 
                     <!-- Document title //-->
-                    <div class="flex flex-col border-red-900 w-[80%] md:w-[60%] py-3">
+                    <div class="flex flex-col border-red-900 w-[100%] md:w-[60%] py-3">
                     
                         
                         <input type="text" name="document_title" class="border border-1 border-gray-400 bg-gray-50
@@ -54,7 +54,7 @@
                     </div><!-- end of document title //-->
 
                     <!-- category //-->
-                    <div class="flex flex-col w-[80%] md:w-[60%] py-3">
+                    <div class="flex flex-col w-[100%] md:w-[60%] py-3">
                         <select name="category" class="border border-1 border-gray-400 bg-gray-50
                                                                      w-full p-4 rounded-md 
                                                                      focus:outline-none
@@ -89,7 +89,7 @@
 
 
                     <!-- document file //-->
-                    <div class="flex flex-col border-red-900 w-[80%] md:w-[60%] py-2">
+                    <div class="flex flex-col border-red-900 w-[100%] md:w-[60%] py-2">
                                 
                                 
                         <input type="file" name="document" class="border border-1 border-gray-400 bg-gray-50
@@ -117,7 +117,7 @@
 
 
                     <!-- Comment //-->
-                    <div class="flex flex-col border-red-900 w-[80%] md:w-[60%] py-3">
+                    <div class="flex flex-col border-red-900 w-[100%] md:w-[60%] py-3">
                     
                         
                         <textarea name="comment" class="border border-1 border-gray-400 bg-gray-50
@@ -143,7 +143,7 @@
                         
                     </div><!-- end of comment //-->
 
-                    <div class="flex flex-col border-red-900 w-[80%] md:w-[60%] mt-4">
+                    <div class="flex flex-col border-red-900 w-[100%] md:w-[60%] mt-4">
                         <button type="submit" class="border border-1 bg-gray-400 py-4 text-white 
                                        hover:bg-gray-500
                                        rounded-md text-lg" style="font-family:'Lato';font-weight:500;">Submit Document</button>

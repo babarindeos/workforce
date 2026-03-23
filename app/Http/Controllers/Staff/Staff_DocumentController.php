@@ -20,7 +20,7 @@ class Staff_DocumentController extends Controller
 {
     //
 
-    public function index()
+    public function index(Request $request)
     {
         //$documents = DB::table('workflows')->groupBy('doc_id')->get();
         //$documents = DB::table('flow_contributors')
@@ -28,8 +28,68 @@ class Staff_DocumentController extends Controller
                      //->select('flow_contributors.user_id', 'workflows.*')
                      //->where('flow_contributors.user_id', auth()->user()->id)
                     // ->get();
-        $documents = FlowContributor::where('user_id', auth()->user()->id)->orderBy('id','desc')->paginate(10);
+        //$documents = FlowContributor::where('user_id', auth()->user()->id)->orderBy('id','desc')->paginate(10);
         //dd($documents->document->private_messages);
+
+
+        $query = $request->query('search');
+
+        if ($query == null)
+        {
+            //dd(auth()->id());
+            $documents = FlowContributor::where('user_id', auth()->user()->id)->orderBy('id','desc')->paginate(10);
+            
+        }
+        else
+        {
+                       /*  $documents = FlowContributor::with(['document', 'document.owner', 'document.category'])
+                                        ->whereHas('document', function($q) use ($query){
+                                            $q->where('title', 'like', "%{$query}%")
+                                              ->where('user_id', auth()->user()->id)
+                                              ->orWhere('filetype','like',"%{$query}%");
+                                        })
+                                        ->orWhereHas('document.owner', function($q2) use ($query){
+                                            $q2->where('title', 'like', "%{$query}%")
+                                               ->orWhere('surname', 'like', "%{$query}%")
+                                               ->orWhere('firstname', 'like', "%{$query}%")
+                                               ->orWhere('middlename', 'like', "%{$query}%");
+                                        })
+                                        ->orWhereHas('document.category', function($q3) use ($query){
+                                            $q3->where('name', 'like', "%{$query}%");
+                                        })
+                                        ->where('user_id', auth()->user()->id)
+                                        ->distinct('doc_id') 
+                                        ->orderBy('created_at', 'desc')
+                                        ->paginate(20);  */
+
+
+                        $documents = FlowContributor::with(['document', 'document.owner', 'document.category'])
+                                    ->whereHas('document', function($q) use ($query){
+                                        $q->where(function($q2) use ($query) {
+                                            $q2->where('title', 'like', "%{$query}%")
+                                            ->where('user_id', auth()->user()->id)
+                                            ->orWhere('filetype','like',"%{$query}%");
+                                        });
+                                    })
+                                    ->orWhereHas('document.owner', function($q2) use ($query){
+                                        $q2->where('title', 'like', "%{$query}%")
+                                        ->orWhere('surname', 'like', "%{$query}%")
+                                        ->orWhere('firstname', 'like', "%{$query}%")
+                                        ->orWhere('middlename', 'like', "%{$query}%");
+                                    })
+                                    ->orWhereHas('document.category', function($q3) use ($query){
+                                        $q3->where('name', 'like', "%{$query}%");
+                                    })
+                                    ->where('user_id', auth()->user()->id)
+                                    ->groupBy('doc_id') //
+                                    ->orderBy('created_at', 'desc')
+                                    ->paginate(20);
+
+                        
+                                    //$documents = FlowContributor::where('user_id', auth()->user()->id)->orderBy('id','desc')->paginate(10);
+            
+        }
+
 
         
 

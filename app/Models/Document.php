@@ -50,5 +50,11 @@ class Document extends Model
         return $this->hasMany(Workflow::class, 'doc_id', 'id');
     }
 
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class, 'category_id', 'id');
+    }
+
     
 }

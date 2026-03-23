@@ -40,6 +40,7 @@ use App\Http\Controllers\Staff\Staff_CircleProjectController;
 use App\Http\Controllers\Staff\Staff_ProjectCheckListController;
 
 use App\Http\Controllers\Staff\Staff_ProjectUpdateController;
+use App\Http\Controllers\Staff\Staff_ProjectParticipantController;
 
 
 use App\Http\Controllers\Staff\Staff_CategoryController;
@@ -188,6 +189,16 @@ Route::prefix('staff')->middleware(['auth', 'staff'])->group(function(){
     Route::delete('circles/{circle}/projects/{project}/checklists/{checklist}/delete', [Staff_ProjectCheckListController::class, 'destroy'])->name('staff.circles.projects.checklists.delete');
 
 
+    // Participants
+    Route::get('circles/{circle}/projects/{project}/participants', [Staff_ProjectParticipantController::class, 'index'])->name('staff.circles.projects.participants');
+    Route::post('circles/{circle}/projects/{project}/participants/store_individual_participant', [Staff_ProjectParticipantController::class, 'store_individual_participant'])->name('staff.circles.projects.participants.store_individual_participant');
+    Route::post('circles/{circle}/projects/{project}/participants/store_circle_participant', [Staff_ProjectParticipantController::class, 'store_circle_participant'])->name('staff.circles.projects.participants.store_circle_participant');
+    Route::delete('circles/projects/participants/{participant}/delete_individual_participant', [Staff_ProjectParticipantController::class, 'delete_individual_participant'])->name('staff.circles.projects.participants.delete_individual_participant');
+    Route::delete('circles/projects/participants/{circle}/delete_circle_participant', [Staff_ProjectParticipantController::class, 'delete_circle_participant'])->name('staff.circles.projects.participants.delete_circle_participant');
+
+
+
+
     // Documents
     Route::get('/documents', [Staff_DocumentController::class, 'index'])->name('staff.document.index');
     Route::get('/documents/create', [Staff_DocumentController::class, 'create'])->name('staff.documents.create');
@@ -197,6 +208,8 @@ Route::prefix('staff')->middleware(['auth', 'staff'])->group(function(){
     Route::get('/documents/mydocuments', [Staff_DocumentController::class, 'mydocuments'])->name('staff.documents.mydocuments');
     
     
+
+
 
     // Workflow
     Route::get('/workflows/{document}/flow', [Staff_WorkflowController::class, 'flow'])->name('staff.workflows.flow');

@@ -46,7 +46,7 @@
                                     <div class="px-3 py-1 rounded-md bg-gray-100 w-full">
                                             <div class="font-semibold text-sm">
                                                     @php
-                                                            $surname = ucfirst(strtolower($pmessage->sender>surname))
+                                                            $surname = ucfirst(strtolower($pmessage->sender->surname))
                                                     @endphp
 
                                                     {{ $surname }} {{ $pmessage->sender->firstname }}
