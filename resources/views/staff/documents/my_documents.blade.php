@@ -14,22 +14,24 @@
         <!-- Check if user has documens //-->
         @if ($documents->count())
 
-                <section class="flex flex-col py-1 mt-8 justify-end">
-                    <div class="flex justify-end border border-0">
-                    
-                        <input type="text" name="search" class="w-3/5 md:w-2/5 border border-1 border-gray-400 bg-gray-50
-                                    p-2 rounded-md 
-                                    focus:outline-none
-                                    focus:border-blue-500 
-                                    focus:ring
-                                    focus:ring-blue-100" placeholder="Search"                
+                <form action="{{ route('staff.documents.mydocuments') }}" method="GET">         
+                        <section class="flex flex-col py-1 mt-0 justify-end">
+                            <div class="flex justify-end border border-0">
+                            
+                                <input type="text" name="search" class="w-full md:w-2/5 border border-1 border-gray-400 bg-gray-50
+                                            p-2 rounded-l-md 
+                                            focus:outline-none
+                                            focus:border-blue-500 
+                                            focus:ring
+                                            focus:ring-blue-100" placeholder="Search"                
+                                        
+                                            style="font-family:'Lato';font-size:16px;font-weight:500;"                                                                  
                                 
-                                    style="font-family:'Lato';font-size:16px;font-weight:500;"                                                                  
-                        
-                        />  
-                    </div>
-                    
-                </section>
+                                /> <button class='text-sm px-2 border rounded-r-md bg-green-600 text-white'>Search</button> 
+                            </div>
+                            
+                        </section>
+                </form>
 
                 <section class="flex flex-col py-2 ">
                     <table class="table-auto border-collapse border border-1 border-gray-200" 

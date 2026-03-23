@@ -243,10 +243,31 @@ class Staff_DocumentController extends Controller
         return view('staff.documents.show', compact('document', 'workflowCount', 'workflow_contributors'));
     }
 
-    public function mydocuments()
+    public function mydocuments(Request $request)
     {
+
+        $query = $request->query('search');
+
         $my_user_id = auth()->user()->id;
-        $mydocuments = DocumentModel::where('uploader', $my_user_id)->orderBy('id', 'desc')->paginate(2);
+        
+
+        if ($query == null)
+        {
+            $mydocuments = DocumentModel::where('uploader', $my_user_id)->orderBy('id', 'desc')->paginate(2);
+        }
+        else
+        {
+            $mydocuments = DocumentModel::with('category')
+                                         ->where('uploader', $my_user_id)
+                                         ->where('title', 'like', "%{$query}%")
+                                         ->orWhereHas('category', function($q) use ($query){
+                                            $q->where('name', 'like', "%{$query}%");
+                                         })
+                                         ->orderBy('id', 'desc')
+                                         ->paginate(2);
+        }
+
+        
         return view('staff.documents.my_documents')->with('documents', $mydocuments);
     }
 
