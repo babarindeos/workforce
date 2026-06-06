@@ -271,6 +271,104 @@ class Staff_DocumentController extends Controller
         return view('staff.documents.my_documents')->with('documents', $mydocuments);
     }
 
+
+     public function edit(DocumentModel $document)
+    {
+        
+
+        $categories =  Category::where('owner', Auth::id())->get();
+        return view('staff.documents.edit', compact('document', 'categories'));
+    }
+
+
+    public function update(Request $request, DocumentModel $document)
+    {
+         $formFields = $request->validate([
+            'document_title' => 'required|string',
+            'category' => 'required',
+            'comment' => 'string|max:140'
+        ]);
+
+
+        //$document = '';
+        $new_filename = $document->document;
+        $document_size = $document->filesize;
+        $document_type = $document->filetype;
+
+        if ($request->hasFile('document'))
+        {
+            $currentDateTime = Carbon::now()->format('Ymd_His');
+            //$user_fileno = auth()->user()->fileno;   //alternate
+            $user_fileno = Auth::user()->fileno;
+            $user_fileno = strtolower($user_fileno);
+
+            $user_id = auth()->user()->id;
+            $user_id = "user".$user_id;
+
+            $filename = $user_id.'_'.$user_fileno.'_'.$currentDateTime.'.';
+            
+            $document_file = $request->file('document');
+
+            $document_size = Document::getDocumentSize($document_file);
+            $document_type = Document::getDocumentType($document_file);
+
+            $new_filename = $filename.$document_file->getClientOriginalExtension();
+
+            $document_file->storeAs('documents', $new_filename);
+            
+        }
+
+
+        $uuid = Str::uuid();
+
+            $update_data = [
+                'title' => $formFields['document_title'],
+                'category_id' =>$formFields['category'],
+                'document' => $request->hasFile('document') ? 'documents/'.$new_filename : $new_filename,
+                'comment' => $formFields['comment'],
+                'filesize' => $document_size,
+                'filetype' => $document_type
+            ];
+
+            
+
+
+            try
+            {
+                $update = $document->update($update_data);
+
+                if ($update)
+                {
+                    $data = [
+                        'error' => true,
+                        'status' => 'success',
+                        'message' => 'Document has been successfully updated'
+                    ];                    
+                }
+                else
+                {
+                    $data = [
+                        'error' => true,
+                        'status' => 'fail',
+                        'message' => 'An error occurred updating the document'
+                    ];
+                }
+            }
+            catch(\Exception $e)
+            {
+                $data = [
+                    'error' => true,
+                    'status' => 'fail',
+                    'message' => 'An error occurred updating the document: '.$e->getMessage()
+                ];
+            }
+
+
+
+            return redirect()->back()->with($data);
+
+    }
+
     
 
 

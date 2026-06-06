@@ -68,7 +68,7 @@
                                             <div class="flex flex-col border-red-900 w-[80%] md:w-[60%] py-2">                                                    
                                                     
                                                     <select name="candidate" class="border border-1 border-gray-400 bg-gray-50
-                                                                                            w-full p-4 rounded-md 
+                                                                                            w-full p-2 rounded-md 
                                                                                             focus:outline-none
                                                                                             focus:border-blue-500 
                                                                                             focus:ring
@@ -158,7 +158,7 @@
                                                                                                                      @endforeach
 
                                                                                                                     @if ($is_added == false)
-                                                                                                                            <option class='py-4' value="{{$circle->cell_id}}">{{$circle->cell->name }} </option>
+                                                                                                                            <option class='py-4' value="{{$circle->cell_id}}">{{$circle->cell->name }} ({{ $circle->cell->code }})</option>
                                                                                                                     @endif
                                                                                                                    
                                                                                                         @endforeach                                                                    
@@ -201,7 +201,7 @@
 
                                 @if ($project_individual_participants->count())
                                         <div class='py-4 mt-4'>
-                                                <table class='w-full'>
+                                                <table class='w-full border'>
                                                     <thead>
                                                         <tr class='bg-green-100'>
                                                             <td width='10%' class='py-4 text-center font-medium'>SN</td>
@@ -272,7 +272,7 @@
                                                             <tr class='border-b'>
                                                                 <td class='py-4 text-center'>{{ ++$counter }}.</td>
                                                                 <td class=''>
-                                                                    {{ $circle}}                                                                   
+                                                                    {{ $circle->cell->name }} ({{ $circle->cell->code }})                                                             
 
                                                                 </td>
                                                                 <td>

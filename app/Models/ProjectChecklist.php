@@ -8,4 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class ProjectChecklist extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'cell_id',
+        'project_id',
+        'item',
+        'checked',
+        'user_id'
+    ];
 }

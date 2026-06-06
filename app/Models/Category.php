@@ -13,4 +13,9 @@ class Category extends Model
         'name',
         'owner'
     ];
+
+    public function documents()
+    {
+        return $this->hasMany(Document::class, 'category_id', 'id');
+    }
 }

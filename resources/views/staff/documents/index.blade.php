@@ -69,7 +69,9 @@
 
                                                             {{ $surname }} {{ $doc->document->owner->firstname }}
                                                     </div>
-                                                    <div><span class='font-semibold'>Cabinet: </span><a class='hover:underline' href="#">{{ $doc->document->category->name }}</a></div>
+                                                    @if ($doc->document->uploader==Auth::user()->id)
+                                                        <div><span class='font-semibold'>Cabinet: </span><a class='hover:underline' href="{{ route('staff.categories.show',['category' => $doc->document->category_id]) }}">{{ $doc->document->category->name }}</a></div>
+                                                    @endif
                                                 </div>
                                                 <div class="flex flex-row md:flex-row gap-x-3 flex-wrap py-1">
                                                     @if ($doc->document->workflows->count())

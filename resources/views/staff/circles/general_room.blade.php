@@ -154,6 +154,17 @@
                                             <div class="text-sm py-2">
                                                     {{ $message->message}}
                                             </div>
+                                            @if ($message->sender_id == auth()->user()->id)
+                                            <div class='text-right'>
+                                                <form action="{{ route('staff.circles.general_room.delete', ['message' => $message->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this message?');">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="text-red-500 text-xs hover:underline">
+                                                        <i class="fa-regular fa-trash-can"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                            @endif
 
                                     </div>
                             </div>

@@ -9,11 +9,12 @@
         </section>
          <!-- end of Page Header //-->
 
-         <!-- Category pane //-->
-        <section class="flex flex-col md:flex-row border-0 mt-2">
-            <div class="flex flex-col w-full md:w-3/5 border-0 py-4 px-4">
+        <!-- Category pane //-->
+        <section class="flex flex-col border-0 mt-2 mx-auto w-full">
+            <div class="flex flex-col w-full md:w-3/4 py-4 px-0 border-0 mx-auto">
                 <div>
-                    <form  action="{{ route('staff.categories.store') }}" method="POST" enctype="multipart/form-data" class="flex flex-col mx-auto w-[90%] items-center justify-center border-0">
+                    <form  action="{{ route('staff.categories.store') }}" method="POST" enctype="multipart/form-data" 
+                    class="flex flex-col mx-auto w-[100%] items-center justify-center border-1">
                             @csrf
 
                             <!-- session response //-->
@@ -21,12 +22,12 @@
                                     @if (session('error'))
 
                                         @if (session('status')=='success')
-                                            <span class="flex flex-col w-[80%] md:w-[80%] py-4 px-4 my-2 bg-green-50 rounded text-green-800 font-medium" 
+                                            <span class="flex flex-col w-[100%] md:w-[100%] py-4 px-4 my-2 bg-green-50 rounded text-green-800 font-medium" 
                                                     style="font-family:'Lato'; font-size:16px;"> 
                                                 {{ session('message') }}
                                             </span>
                                         @else
-                                            <span class="flex flex-col w-[80%] md:w-[80%] py-4 px-4 my-2 bg-red-50 rounded text-red-800 font-medium" 
+                                            <span class="flex flex-col w-[100%] md:w-[100%] py-4 px-4 my-2 bg-red-50 rounded text-red-800 font-medium" 
                                                     style="font-family:'Lato'; font-size:16px;">
                                                 {{ session('message') }}
                                             </span>
@@ -37,7 +38,7 @@
                             <!-- end of session response //-->
 
                             <!-- Category name //-->
-                            <div class="flex flex-col border-red-900 w-[90%] md:w-[80%] py-1 mt-2">
+                            <div class="flex flex-col border-red-900 w-[100%] md:w-[100%] py-1 mt-2">
                             
                                 
                                 <input type="text" name="name" class="border border-1 border-gray-400 bg-gray-50
@@ -45,7 +46,7 @@
                                                                         focus:outline-none
                                                                         focus:border-blue-500 
                                                                         focus:ring
-                                                                        focus:ring-blue-100" placeholder="Category name"
+                                                                        focus:ring-blue-100" placeholder="Cabinet Name"
                                                                         
                                                                         value="{{ old('name') }}"
                                                                         
@@ -63,31 +64,17 @@
                             </div><!-- end of category name //-->
 
 
-                            <div class="flex flex-col border-red-900 w-[80%] md:w-[80%] mt-1">
+                            <div class="flex flex-col border-red-900 w-[100%] md:w-[100%] mt-1">
                                 <button type="submit" class="border border-1 bg-gray-400 py-4 text-white 
                                                hover:bg-gray-500
-                                               rounded-md text-lg" style="font-family:'Lato';font-weight:500;">Create Category</button>
+                                               rounded-md text-lg" style="font-family:'Lato';font-weight:500;">Create Cabinet</button>
                             </div>
 
                     </form>
                 </div>
     
             </div>
-            <div class="flex flex-col w-full md:w-2/5 border border-1 py-4 px-4">
-                    <div class="text-lg font-semibold border-b border-1 border-gray-200">  
-                        My Categories
-                    </div>
-                    <div class="px-8 py-2">
-                        <ul class="list-disc px-12">
-                        @foreach ($categories as $category)
-                            <li class="py-1">
-                                {{ $category->name }}
-                            </li>
-                        @endforeach
-                        </ul>
-
-                    </div>
-            </div>
+            
         </section>
         <!-- end of category pane //-->
     </div>

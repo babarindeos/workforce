@@ -35,15 +35,7 @@ class Staff_ProjectParticipantController extends Controller
                                                         ->get();
         }  
 
-        foreach($project_circle_participants as $pp)
-        {
-            //dd($pp->cell);
-
-        }
-           
-
-    
-       
+          
 
         return view('staff.projects.participants', compact('circle', 
                                                            'project', 
@@ -98,7 +90,7 @@ class Staff_ProjectParticipantController extends Controller
                 'circle' => $request->circle
             ];
 
-            dd($formFields);
+            //dd($formFields);
             try
             {
                 $create = ProjectCircleParticipant::create($formFields);

@@ -6,13 +6,15 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Document;
 
 class Staff_CategoryController extends Controller
 {
     //
     public function index()
     {
-
+        $my_categories = Category::where('owner', Auth::id())->orderBy('name', 'asc')->paginate(20);
+        return view('staff.categories.index', compact('my_categories'));
     }
 
     public function create()
@@ -75,5 +77,17 @@ class Staff_CategoryController extends Controller
         }
         
         return redirect()->back()->with($data);
+    }
+
+
+    public function show(Category $category)
+    {
+        $my_user_id = auth()->user()->id;
+        $my_documents = Document::where('uploader', $my_user_id)
+                                ->where('category_id', $category->id)
+                                ->orderBy('id', 'desc')
+                                ->paginate(2);
+
+        return view('staff.categories.show', compact('category'))->with('my_documents', $my_documents);
     }
 }

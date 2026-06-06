@@ -62,7 +62,7 @@
                                             <div>
                                                     <div class='flex gap-4 flex-wrap'>
                                                         <div><span class='font-semibold'>File: </span> {{ $document->filetype }} ({{ $document->filesize }})</div>
-                                                        <div><span class='font-semibold'>Cabinet: </span><a class='hover:underline' href="#">{{ $document->category->name }}</a></div>
+                                                        <div><span class='font-semibold'>Cabinet: </span><a class='hover:underline' href="{{ route('staff.categories.show',['category' => $document->category_id]) }}">{{ $document->category->name }}</a></div>
                                                     </div>
 
                                                     <div class="flex flex-col md:flex-row space-y-1 py-1 md:space-x-8 md:space-y-1">

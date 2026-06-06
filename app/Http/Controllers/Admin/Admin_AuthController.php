@@ -27,6 +27,7 @@ class Admin_AuthController extends Controller
         ]); 
         */
 
+        /*
         User::create([
             'fileno' => 'SP1710',
             'firstname' => 'Essien',
@@ -37,6 +38,7 @@ class Admin_AuthController extends Controller
             'role' => 'admin'
 
         ]);  
+        */
         
 
         return view('admin.auth.login');

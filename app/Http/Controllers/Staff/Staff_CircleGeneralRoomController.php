@@ -61,4 +61,24 @@ class Staff_CircleGeneralRoomController extends Controller
         return redirect()->back();
 
     }
+
+    public function destroy(CircleGeneralRoom $message)
+    {
+       
+        if ($message->sender_id != Auth::id())
+        {
+            return redirect()->back();
+        }
+
+        try
+        {
+            $message->delete();
+        }
+        catch(\Exception $e)
+        {
+
+        }
+
+        return redirect()->back();
+    }
 }

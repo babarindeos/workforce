@@ -17,7 +17,7 @@
                     <!-- left panel //-->
                     <div class="flex flex-col w-full md:w-3/5 border border-1 rounded-md py-2 px-4">
                             <div class="border-b border-1 py-2">
-                                    <div class="font-semibold">
+                                    <div class="font-semibold text-lg">
                                         {{ $document->title}}
                                     </div>
                                     <div class="flex flex-col md:flex-row border border-0 justify-between md:items-center ">
@@ -30,9 +30,9 @@
                                             Submitted by {{ $surname }} {{ $document->staff->firstname}} @ {{ $document->created_at->format('l jS F, Y  g:i a') }}
                                         </div>
 
-                                        <div class="flex flex-row space-x-4 border border-0">
-                                                <div class="text-sm underline">Edit</div>
-                                                <div class="text-sm underline">Delete</div>
+                                        <div class="flex flex-row mt-1 md:mt-0 gap-x-1  border border-0">
+                                                <a class="text-sm hover:bg-green-500 hover:text-white border px-3 py-1 border-green-500 text-green-600 rounded-md" href="{{ route('staff.documents.edit',['document' => $document->id]) }}">Edit</a>
+                                                <a disabled class="text-sm hover:bg-green-500 hover:text-white border px-3 py-1 border-green-500 text-green-600 rounded-md">Delete</a>
                                         </div>
                                         
                                     </div>

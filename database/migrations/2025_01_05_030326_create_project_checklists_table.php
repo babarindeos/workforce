@@ -19,6 +19,7 @@ return new class extends Migration
             $table->foreign('project_id')->references('id')->on('projects')->onDelete('cascade');            
             $table->string('item');
             $table->string('description');
+            $table->boolean('checked')->default(false);
             $table->unsignedBigInteger('user_id');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');            
             $table->timestamps();

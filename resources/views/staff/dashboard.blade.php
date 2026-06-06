@@ -19,10 +19,11 @@
     @include('partials._document_submenu1')
 
 
-    <div class="flex flex-col md:flex-row space-x-4">
-
-         @if (count($recent_documents) > 0 )
-        <div class="flex flex-col md:flex md:w-1/2 border-0 gap-2">
+    <div class="flex flex-col md:flex-row flex-wrap border-0 border-black w-full">
+        
+        
+        @if (count($recent_documents) > 0 )
+        <div class="flex flex-col md:flex md:w-1/2 border-0 px-1">
             <section class="py-8 mt-2">
                     <div class="text-lg font-semibold text-green-700 border-b border-gray-300 mb-2 ">
                         Recent Documents 
@@ -31,7 +32,7 @@
                         <ul class="list-disc px-0">
                             @foreach ($recent_documents as $document)
                                 <div class='flex flex-row shadow-md border border-black mb-3'>                                        
-                                        <div class="flex flex-col w-2/3 md:w-3/4 py-3 border-gray-900 border-0 py-5 px-3 flex-1">
+                                        <div class="flex flex-col w-2/3 md:w-3/4 border-gray-900 border-0 p-6 flex-1">
                                             <a title="{{ $document->document->title }}" class="hover:underline" href="{{ route('staff.documents.show', ['document'=>$document->document->id]) }}" >
                                             
                                                 <div class="font-medium text-gray-700 text-xl">
@@ -85,18 +86,19 @@
         </div>
         @endif
 
-        
 
+        
+        
         @if (count($workflow_notifications) > 0 )
-        <div class="md:flex-1 border-0">
+        <div class="flex flex-col md:flex md:w-1/2 border-0 px-1">
             <section class="py-8 mt-2">
-                    <div class="text-lg font-semibold text-gray-600 border-b border-gray-200 ">
+                    <div class="text-lg font-semibold text-green-700 border-b border-gray-200 ">
                         Workflow Notifications ({{ $workflow_notifications->count() }})
                     </div>
-                    <div>
-                        <ul class="list-disc px-10">
+                    <div class='py-2'>
+                        
                             @foreach ($workflow_notifications as $notification)
-                                <li class="py-3 border-b border-gray-100">
+                                <div class="p-6 border border-black shadow-md">
                                     <a title="{{ $notification->document->title }}" class="hover:underline" href="{{ route('staff.workflows.notification_update', ['workflow'=>$notification->id])}}" >
                                     
                                         <div class="font-medium text-gray-700">
@@ -107,9 +109,9 @@
                                             {{ $notification->created_at->format('l jS F, Y g:i a')}}
                                         </div>
                                     </a>
-                                </li>
+                                </div>
                             @endforeach
-                        </ul>
+                        
                         <div class="py-2">
                                 {{ $workflow_notifications->links() }}
                         </div>
@@ -118,20 +120,21 @@
             </section>
         </div>
         @endif
+        
 
         
 
         
         @if (count($private_message_notifications) > 0 )
-        <div class="md:flex-1 border-0">
+        <div class="flex flex-col md:flex md:w-1/2 border-0 px-1">
             <section class="py-8 mt-2">
-                    <div class="text-lg font-semibold text-gray-600 border-b border-gray-200 ">
+                    <div class="text-lg font-semibold text-green-700 border-b border-gray-200 ">
                         Message Notifications ({{ $private_message_notifications->count() }})
                     </div>
-                    <div>
-                        <ul class="list-disc px-10">
+                    <div class='py-2'>
+                        
                             @foreach ($private_message_notifications as $notification)
-                                <li class="py-3 border-b border-gray-100">
+                                <div class="p-6 border border-black shadow-md">
                                     <a href="{{ route('staff.workflows.private_message.index', ['document'=>$notification->doc_id, 'recipient'=>$notification->sender_id]) }}" title="{{ $notification->message }}" class="hover:underline"  >
                                     
                                         <div class="font-medium text-gray-700">
@@ -142,9 +145,9 @@
                                             {{ $notification->created_at->format('l jS F, Y g:i a')}}
                                         </div>
                                     </a>
-                                </li>
+                                </div>
                             @endforeach
-                        </ul>
+                        
                         <div class="py-2">
                                 {{ $workflow_notifications->links() }}
                         </div>
@@ -153,19 +156,20 @@
             </section>
         </div>
         @endif
+       
 
 
-
+        
         <!-- recent workflows //-->
-        <div class="md:flex-1 border-0">
-                <div class="text-lg font-semibold text-gray-600 border-b border-gray-200 mt-10">
+        <div class="flex flex-col md:flex md:w-1/2 border-0 px-1">
+                <div class="text-lg font-semibold text-green-700  border-b border-gray-200 mt-10">
                     Recent Workflows
                 </div>
-                <div>
-                    <ul class="list-disc  px-10">
+                <div class='py-2'>
+                    
                     @foreach ($recent_workflows as $workflow)
                             @if ($workflow->sender_id != Auth::user()->id)
-                                <li class="py-3 border-b border-gray-100">
+                                <div class="p-6 border border-black shadow-md mb-1">
                                     <a title="{{$workflow->document->title}}" class="hover:underline" href="{{ route('staff.workflows.flow', ['document'=>$workflow->document->id]) }}" >
                                     
                                             <div class="font-medium text-gray-700">
@@ -176,10 +180,10 @@
                                                 {{ $workflow->created_at->format('l jS F, Y g:i a')}}
                                             </div>
                                     </a>
-                                </li>
+                                </div>
                             @endif
                     @endforeach
-                    </ul>
+                    
                     <div class="py-2">
                         {{ $workflow_notifications->links() }}
                     </div>
@@ -187,6 +191,7 @@
 
         </div>
         <!-- end of recent workflows //-->
+        
 
 
 

@@ -37,10 +37,13 @@ use App\Http\Controllers\Staff\Staff_CircleGeneralRoomController;
 use App\Http\Controllers\Staff\Staff_CircleTeamController;
 use App\Http\Controllers\Staff\Staff_CircleAnnouncementController;
 use App\Http\Controllers\Staff\Staff_CircleProjectController;
-use App\Http\Controllers\Staff\Staff_ProjectCheckListController;
 
+use App\Http\Controllers\Staff\Staff_ProjectCheckListController;
 use App\Http\Controllers\Staff\Staff_ProjectUpdateController;
 use App\Http\Controllers\Staff\Staff_ProjectParticipantController;
+
+use App\Http\Controllers\Staff\Staff_ProjectMilestoneController;
+
 
 
 use App\Http\Controllers\Staff\Staff_CategoryController;
@@ -147,20 +150,25 @@ Route::prefix('staff')->middleware(['auth', 'staff'])->group(function(){
     Route::get('/circles', [Staff_CircleController::class, 'index'])->name('staff.circles.index');
     Route::get('/circles/{circle}/general_room', [Staff_CircleGeneralRoomController::class, 'general_room'])->name('staff.circles.general_room');
     Route::post('/circles/{cell}/general_room', [Staff_CircleGeneralRoomController::class, 'store'])->name('staff.circles.general_room.store');
+    Route::delete('/circles/general_room/{message}/delete', [Staff_CircleGeneralRoomController::class, 'destroy'])->name('staff.circles.general_room.delete');
     
     Route::get('/circles/{circle}/team', [Staff_CircleTeamController::class, 'team'])->name('staff.circles.team');
 
-    Route::get('/circles/{circle}/announcements', [Staff_CircleAnnouncementController::class, 'announcements']
-    )->name('staff.circles.announcements');
+    Route::get('/circles/{circle}/announcements', [Staff_CircleAnnouncementController::class, 'announcements'])->name('staff.circles.announcements');
 
-    Route::get('/circles/{circle}/create_announcement', [Staff_CircleAnnouncementController::class, 'create_announcement']
-    )->name('staff.circles.create_announcement');
+    Route::get('/circles/{circle}/create_announcement', [Staff_CircleAnnouncementController::class, 'create_announcement'])->name('staff.circles.create_announcement');
 
-    Route::post('/circles/{circle}/store_announcement', [Staff_CircleAnnouncementController::class, 'store_announcement']
-    )->name('staff.circles.store_announcement');
+    Route::post('/circles/{circle}/store_announcement', [Staff_CircleAnnouncementController::class, 'store_announcement'])->name('staff.circles.store_announcement');
+
+    Route::get('/circles/{circle}/announcement/{announcement}/edit', [Staff_CircleAnnouncementController::class, 'edit_announcement'])->name('staff.circles.edit_announcement');
+    Route::post('/circles/{circle}/announcement/{announcement}/update', [Staff_CircleAnnouncementController::class, 'update_announcement'])->name('staff.circles.update_announcement');
+    Route::delete('/circles/{circle}/announcement/{announcement}/delete', [Staff_CircleAnnouncementController::class, 'delete_announcement'])->name('staff.circles.delete_announcement');
+
+    Route::get('/circles/{circle}/announcement/{announcement}/delete_uploaded_file', [Staff_CircleAnnouncementController::class, 'delete_uploaded_file'])->name('staff.circles.delete_uploaded_file');
 
     Route::get('/circles/{circle}/announcement/{announcement}/show_announcement', [Staff_CircleAnnouncementController::class, 'show_announcement'])->name('staff.circles.show_announcement');
     Route::post('/circles/{circle}/announcement/{announcement}/store_announcement', [Staff_CircleAnnouncementController::class, 'store_announcement_comment'])->name('staff.circles.store_announcement_comment');
+    Route::delete('/circles/{circle}/announcement/comment/{comment}/delete', [Staff_CircleAnnouncementController::class, 'delete_announcement_comment'])->name('staff.circles.delete_announcement_comment');
 
 
 
@@ -182,12 +190,7 @@ Route::prefix('staff')->middleware(['auth', 'staff'])->group(function(){
     Route::delete('circles/projects/project_updates/{project_update}/delete', [Staff_ProjectUpdateController::class, 'delete'])->name('staff.circles.projects.project_updates.delete');
 
 
-    // CheckLists
-    Route::get('circles/{circle}/projects/{project}/checklists', [Staff_ProjectCheckListController::class, 'checklists'])->name('staff.circles.projects.checklists');
-    Route::get('circles/{circle}/projects/{project}/checklists/create', [Staff_ProjectCheckListController::class, 'create'])->name('staff.circles.projects.checklists.create');
-    Route::post('circles/{circle}/projects/{project}/checklists/store', [Staff_ProjectCheckListController::class, 'store'])->name('staff.circles.projects.checklists.store');
-    Route::delete('circles/{circle}/projects/{project}/checklists/{checklist}/delete', [Staff_ProjectCheckListController::class, 'destroy'])->name('staff.circles.projects.checklists.delete');
-
+   
 
     // Participants
     Route::get('circles/{circle}/projects/{project}/participants', [Staff_ProjectParticipantController::class, 'index'])->name('staff.circles.projects.participants');
@@ -197,12 +200,30 @@ Route::prefix('staff')->middleware(['auth', 'staff'])->group(function(){
     Route::delete('circles/projects/participants/{circle}/delete_circle_participant', [Staff_ProjectParticipantController::class, 'delete_circle_participant'])->name('staff.circles.projects.participants.delete_circle_participant');
 
 
+    // CheckLists
+    Route::get('circles/{circle}/projects/{project}/checklists', [Staff_ProjectCheckListController::class, 'index'])->name('staff.circles.projects.checklists.index');
+    Route::get('circles/{circle}/projects/{project}/checklists/create', [Staff_ProjectCheckListController::class, 'create'])->name('staff.circles.projects.checklists.create');
+    Route::post('circles/{circle}/projects/{project}/checklists/store', [Staff_ProjectCheckListController::class, 'store'])->name('staff.circles.projects.checklists.store');
+    Route::get('circles/{circle}/projects/{project}/checklists/{checklist}/edit', [Staff_ProjectCheckListController::class, 'edit'])->name('staff.circles.projects.checklists.edit');
+    Route::post('circles/{circle}/projects/{project}/checklists/{checklist}/update', [Staff_ProjectCheckListController::class, 'update'])->name('staff.circles.projects.checklists.update');
+    Route::delete('circles/{circle}/projects/{project}/checklists/{checklist}/delete', [Staff_ProjectCheckListController::class, 'destroy'])->name('staff.circles.projects.checklists.delete');
+
+    // Milestone
+    Route::get('circles/{circle}/projects/{project}/milestones', [Staff_ProjectMilestoneController::class, 'index'])->name('staff.circles.projects.milestones.index');
+    Route::get('circles/{circle}/projects/{project}/milestones/create', [Staff_ProjectMilestoneController::class, 'create'])->name('staff.circles.projects.milestones.create');
+    Route::post('circles/{circle}/projects/{project}/milestones/store', [Staff_ProjectMilestoneController::class, 'store'])->name('staff.circles.projects.milestones.store');
+    Route::get('circles/{circle}/projects/{project}/milestones/edit', [Staff_ProjectMilestoneController::class, 'edit'])->name('staff.circles.projects.milestones.edit');
+    Route::post('circles/{circle}/projects/{project}/milestones/update', [Staff_ProjectMilestoneController::class, 'update'])->name('staff.circles.projects.milestones.update');
+    Route::delete('circles/{circle}/projects/{project}/milestones/{milestone}/delete', [Staff_ProjectMilestoneController::class, 'destroy'])->name('staff.circles.projects.milestones.delete');
+
 
 
     // Documents
     Route::get('/documents', [Staff_DocumentController::class, 'index'])->name('staff.document.index');
     Route::get('/documents/create', [Staff_DocumentController::class, 'create'])->name('staff.documents.create');
     Route::post('/documents/store', [Staff_DocumentController::class, 'store'])->name('staff.documents.store');
+    Route::get('/documents/{document}/edit', [Staff_DocumentController::class, 'edit'])->name('staff.documents.edit');
+    Route::post('/documents/{document}/update',[Staff_DocumentController::class, 'update'])->name('staff.documents.update'); 
     
     Route::get('/documents/{document}/show', [Staff_DocumentController::class, 'show'])->name('staff.documents.show');
     Route::get('/documents/mydocuments', [Staff_DocumentController::class, 'mydocuments'])->name('staff.documents.mydocuments');
@@ -254,8 +275,13 @@ Route::prefix('staff')->middleware(['auth', 'staff'])->group(function(){
 
 
     // Categories
+    Route::get('/categories', [Staff_CategoryController::class, 'index'])->name('staff.categories.index');
     Route::get('/categories/create', [Staff_CategoryController::class, 'create'])->name('staff.categories.create');
     Route::post('/categories/store', [Staff_CategoryController::class, 'store'])->name('staff.categories.store');
+    Route::get('/categories/{category}/show', [Staff_CategoryController::class, 'show'])->name('staff.categories.show');
+    Route::get('/categories/{category}/edit', [Staff_CategoryController::class, 'edit'])->name('staff.categories.edit');
+    Route::post('/categories/{category}/update', [Staff_CategoryController::class, 'update'])->name('staff.categories.update');
+    Route::delete('/categories/{category}/delete', [Staff_CategoryController::class, 'delete'])->name('staff.categories.delete');
 
 
     

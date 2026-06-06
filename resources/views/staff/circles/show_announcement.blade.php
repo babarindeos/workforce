@@ -88,6 +88,20 @@
                                     </div>
                                     <!-- end of file attachment //-->
                                     @endif
+
+                                    @if ($announcement->user_id == auth()->user()->id)
+                                    <div class='flex flex-row justify-end text-sm text-gray-500 gap-2'>
+                                        <a href="{{ route('staff.circles.edit_announcement', ['circle' => $circle->cell_id, 'announcement' => $announcement->id]) }}" class='hover:bg-blue-500 hover:text-white border border-blue-500 text-blue-500 px-2 py-1 rounded-md text-xs'>Edit</a>
+                                        <form method="POST" action="{{ route('staff.circles.delete_announcement', ['circle' => $circle->cell_id, 'announcement' => $announcement->id]) }}">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class='hover:bg-red-500 hover:text-white border border-red-500 text-red-500 px-2 py-1 rounded-md text-xs' onclick="return confirm('Are you sure you want to delete this announcement?');">
+                                                Delete
+                                            </button>   
+                                        </form>                                        
+                                    </div>
+                                    @endif
+
                                 </div>
                                 <!-- end of announcement header //-->
 
@@ -175,7 +189,7 @@
                                         <div class="px-3 border-0">
                                                 @if ($comment->sender->profile!=null && $comment->sender->profile->avatar!="" )
                                                 
-                                                    <img src="{{ asset('storage/'.$comment->sender->profile->avatar)}}" class='w-12 h-10 rounded-full' />
+                                                    <img src="{{ asset('storage/'.$comment->sender->profile->avatar)}}" class='w-12 rounded-full' />
                                                     
                                                 @else
                                                     <img class="w-12" src="{{ asset('images/avatar_64.jpg')}}" />  
@@ -196,6 +210,17 @@
                                                 </div>
                                                 <div class="text-sm py-2">
                                                        {{ $comment->message }}
+                                                </div>
+                                                <div class="flex justify-end border-0">
+                                                        @if ($comment->user_id == auth()->user()->id)
+                                                                <form action="{{ route('staff.circles.delete_announcement_comment',['circle'=>$circle->cell_id, 'comment'=>$comment->id]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this message?');">
+                                                                        @csrf
+                                                                        @method('DELETE')
+                                                                        <button type="submit" class="text-red-500 text-xs hover:underline">
+                                                                                <i class="fa-regular fa-trash-can"></i>
+                                                                        </button>
+                                                                </form>
+                                                        @endif
                                                 </div>
 
                                         </div>
